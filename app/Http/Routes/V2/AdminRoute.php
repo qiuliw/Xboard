@@ -31,6 +31,12 @@ class AdminRoute
             'middleware' => ['admin', 'log'],
         ], function ($router) {
             // Config
+            $router->get('/acceleration/fetch', [\App\Http\Controllers\V2\Admin\AccelerationController::class, 'fetch']);
+            $router->post('/acceleration/app', [\App\Http\Controllers\V2\Admin\AccelerationController::class, 'saveApp']);
+            $router->post('/acceleration/country', [\App\Http\Controllers\V2\Admin\AccelerationController::class, 'saveCountry']);
+            $router->post('/acceleration/product', [\App\Http\Controllers\V2\Admin\AccelerationController::class, 'saveProduct']);
+            $router->post('/acceleration/inventory', [\App\Http\Controllers\V2\Admin\AccelerationController::class, 'inventory']);
+            $router->post('/acceleration/reconcile', [\App\Http\Controllers\V2\Admin\AccelerationController::class, 'reconcile']);
             $router->group([
                 'prefix' => 'config'
             ], function ($router) {

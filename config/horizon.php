@@ -194,7 +194,7 @@ return [
                 'maxTime' => (int) env('HORIZON_WORKER_MAX_TIME', 3600),
                 'maxJobs' => (int) env('HORIZON_WORKER_MAX_JOBS', 1000),
                 'tries' => 3,
-                'timeout' => 30,
+                'timeout' => 60,
             ],
             'notification' => [
                 'connection' => 'redis',

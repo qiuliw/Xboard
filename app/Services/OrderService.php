@@ -119,6 +119,10 @@ class OrderService
 
     public function open(): void
     {
+        if ($this->order->product_kind === 'dedicated_ip') {
+            app(\App\Services\Acceleration\DedicatedIpService::class)->fulfill($this->order->id);
+            return;
+        }
         $openedOrder = DB::transaction(function () {
             $order = $this->lockCurrentOrderWhenStatus(Order::STATUS_PROCESSING);
             if (!$order) {
@@ -254,6 +258,7 @@ class OrderService
     private function haveValidOrder(User $user): Order|null
     {
         return Order::where('user_id', $user->id)
+            ->where('product_kind', 'plan')
             ->whereNotIn('status', [Order::STATUS_PENDING, Order::STATUS_CANCELLED])
             ->first();
     }
@@ -262,6 +267,7 @@ class OrderService
     {
         if ($user->expired_at === NULL) {
             $lastOneTimeOrder = Order::where('user_id', $user->id)
+                ->where('product_kind', 'plan')
                 ->where('period', Plan::PERIOD_ONETIME)
                 ->where('status', Order::STATUS_COMPLETED)
                 ->orderBy('id', 'DESC')
@@ -279,6 +285,7 @@ class OrderService
             $result = $trafficUnitPrice * $notUsedTraffic;
             $order->surplus_amount = (int) ($result > 0 ? $result : 0);
             $order->surplus_order_ids = Order::where('user_id', $user->id)
+                ->where('product_kind', 'plan')
                 ->where('period', '!=', Plan::PERIOD_RESET_TRAFFIC)
                 ->where('status', Order::STATUS_COMPLETED)
                 ->pluck('id')
@@ -286,6 +293,7 @@ class OrderService
         } else {
             $orders = Order::query()
                 ->where('user_id', $user->id)
+                ->where('product_kind', 'plan')
                 ->whereNotIn('period', [Plan::PERIOD_RESET_TRAFFIC, Plan::PERIOD_ONETIME])
                 ->where('status', Order::STATUS_COMPLETED)
                 ->get();

@@ -26,6 +26,10 @@ class UserRoute
             'middleware' => 'user'
         ], function ($router) {
             // User
+            $router->get('/acceleration/market', [\App\Http\Controllers\V1\User\AccelerationController::class, 'market']);
+            $router->get('/acceleration/products', [\App\Http\Controllers\V1\User\AccelerationController::class, 'products']);
+            $router->get('/acceleration/leases', [\App\Http\Controllers\V1\User\AccelerationController::class, 'leases']);
+            $router->post('/acceleration/purchase', [\App\Http\Controllers\V1\User\AccelerationController::class, 'purchase']);
             $router->get('/resetSecurity', [UserController::class, 'resetSecurity']);
             $router->get('/info', [UserController::class, 'info']);
             $router->post('/changePassword', [UserController::class, 'changePassword']);

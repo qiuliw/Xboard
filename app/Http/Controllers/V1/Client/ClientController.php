@@ -230,7 +230,7 @@ class ClientController extends Controller
         ]));
     }
 
-    private function addPrefixToServerName(array $servers): array
+    public function addPrefixToServerName(array $servers): array
     {
         if (!admin_setting('show_protocol_to_server_enable', false)) {
             return $servers;
