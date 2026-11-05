@@ -82,9 +82,11 @@ dns:
 proxies:
 
 proxy-groups:
-  - { name: "$app_name", type: select, proxies: ["自动选择", "故障转移", "DIRECT"] }
-  - { name: "自动选择", type: url-test, proxies: [], url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 50 }
-  - { name: "故障转移", type: fallback, proxies: [], url: "http://www.gstatic.com/generate_204", interval: 300 }
+  - { name: "$app_name", type: select, proxies: ["自动选择", "全节点延迟优先", "DIRECT"] }
+  # The empty-name regex keeps XBoard from appending leaf nodes to this policy-only group.
+  - { name: "自动选择", type: fallback, hidden: true, proxies: ["轮询均衡", "全节点延迟优先", "/^$/"], url: "https://www.gstatic.com/generate_204", interval: 60 }
+  - { name: "轮询均衡", type: load-balance, strategy: round-robin, hidden: true, proxies: [], url: "https://www.gstatic.com/generate_204", interval: 60 }
+  - { name: "全节点延迟优先", type: url-test, hidden: true, proxies: [], url: "https://www.gstatic.com/generate_204", interval: 60, tolerance: 50 }
 
 rules:
   # Custom
